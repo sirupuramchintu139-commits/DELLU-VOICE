@@ -50,13 +50,38 @@ jobs:
 
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Find and Build Android APK
+        shell: bash
+        run: |
+          SETTINGS_FILE=$(find . -type f \
+            \( -name "settings.gradle" -o -name "settings.gradle.kts" -o -name "settings.gradle.dcl" \) \
+            -not -path "./.git/*" -print -quit)
+
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "ERROR: Gradle settings file not found."
+            echo "Files in repository:"
+            find . -maxdepth 5 -type f | sort | head -200
+            exit 1
+          fi
+
+          GRADLE_DIR=$(dirname "$SETTINGS_FILE")
+
+          echo "Gradle project found in: $GRADLE_DIR"
+
+          if [ -f "$GRADLE_DIR/gradlew" ]; then
+            cd "$GRADLE_DIR"
+            chmod +x ./gradlew
+            ./gradlew assembleDebug
+          else
+            gradle -p "$GRADLE_DIR" assembleDebug
+          fi
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Dellu-Voice-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: '**/build/outputs/apk/debug/app-debug.apk'
+          if-no-files-found: error
+
 
 
