@@ -1,0 +1,7 @@
+DELLU VOICE build package
+- Added root Gradle settings/build files and Gradle properties.
+- Added GitHub Actions workflow that builds app-debug.apk and uploads it as an artifact.
+- Added missing launcher activity layout, theme, key height dimension, and microphone drawable resources.
+- Offline Vosk model files are NOT bundled; they are large and must be added separately before offline recognition can work.
+- DELLU_API_BASE_URL is still a placeholder in app/build.gradle.kts; AI writing actions need a deployed backend URL.
+- This package has not yet been run through an Android build in this environment. GitHub Actions is the next validation step.
