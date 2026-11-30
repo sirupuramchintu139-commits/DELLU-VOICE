@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#0A0A0C"
+    android:padding="8dp">
+
+    <!-- Top Voice & AI Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#141418"
+        android:paddingHorizontal="10dp">
+
+        <ImageButton
+            android:id="@+id/btnGoldMic"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_gold_mic_orb"
+            android:src="@drawable/ic_mic_obsidian"
+            android:contentDescription="Tap to start DELLU VOICE typing" />
+
+        <TextView
+            android:id="@+id/tvVoiceStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="DELLU VOICE Ready"
+            android:textColor="#F5F3EE"
+            android:textSize="12sp"
+            android:maxLines="1" />
+
+        <Button
+            android:id="@+id/btnLangCycle"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="తెలుగు"
+            android:textColor="#D4AF37"
+            android:background="@android:color/transparent"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- AI Writing Strip -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginTop="6dp">
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/btnAiGrammar" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Fix Grammar" android:textColor="#F5F3EE" />
+            <Button android:id="@+id/btnAiPro" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Professional" android:textColor="#F5F3EE" />
+            <Button android:id="@+id/btnAiWhatsApp" android:layout_width="wrap_content" android:layout_height="36dp" android:text="WhatsApp" android:textColor="#F5F3EE" />
+            <Button android:id="@+id/btnAiTranslate" android:layout_width="wrap_content" android:layout_height="36dp" android:text="Translate" android:textColor="#D4AF37" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Dynamic QWERTY Rows -->
+    <LinearLayout
+        android:id="@+id/qwertyContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_marginTop="6dp" />
+</LinearLayout>

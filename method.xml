@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<input-method xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="com.delluvoice.ime.MainActivity">
+
+    <subtype
+        android:label="DELLU VOICE · English"
+        android:imeSubtypeLocale="en_IN"
+        android:imeSubtypeMode="keyboard" />
+
+    <subtype
+        android:label="DELLU VOICE · తెలుగు (Telugu)"
+        android:imeSubtypeLocale="te_IN"
+        android:imeSubtypeMode="keyboard" />
+
+    <subtype
+        android:label="DELLU VOICE · हिन्दी (Hindi)"
+        android:imeSubtypeLocale="hi_IN"
+        android:imeSubtypeMode="keyboard" />
+</input-method>
